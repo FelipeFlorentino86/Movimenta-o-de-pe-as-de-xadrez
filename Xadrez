@@ -1,0 +1,105 @@
+#include <stdio.h>
+
+// --------------------------------------------------------
+// Função recursiva para mover a Torre
+// A Torre se move em linha reta (para cima neste exemplo)
+// --------------------------------------------------------
+void moverTorre(int casas) {
+    if (casas == 0) {
+        return; // Caso base da recursão: fim do movimento
+    }
+
+    printf("Cima\n");
+    moverTorre(casas - 1); // Chamada recursiva (subindo uma casa)
+}
+
+// --------------------------------------------------------
+// Função recursiva para mover o Bispo
+// Movimento diagonal: uma casa para cima e uma para a direita
+// Utiliza recursividade E loops aninhados
+// --------------------------------------------------------
+void moverBispo(int casas) {
+    if (casas == 0) {
+        return; // Caso base
+    }
+
+    // Loop externo controla o movimento vertical
+    for (int i = 0; i < 1; i++) {
+        printf("Cima\n");
+
+        // Loop interno controla o movimento horizontal
+        for (int j = 0; j < 1; j++) {
+            printf("Direita\n");
+        }
+    }
+
+    // Chamada recursiva: próxima casa na diagonal
+    moverBispo(casas - 1);
+}
+
+// --------------------------------------------------------
+// Função recursiva para mover a Rainha
+// A Rainha combina Torre + Bispo, portanto tem dois tipos
+// de movimento recursivo: reto e diagonal
+// --------------------------------------------------------
+void moverRainha(int casas) {
+    if (casas == 0) {
+        return; // Caso base
+    }
+
+    // Movimento reto (para cima)
+    printf("Cima\n");
+
+    // Movimento diagonal (para cima e direita)
+    printf("Cima e Direita\n");
+
+    moverRainha(casas - 1); // Recursão continua
+}
+
+// --------------------------------------------------------
+// Movimento do Cavalo com loops complexos
+// Movimento em "L": duas casas para cima e uma para a direita
+// --------------------------------------------------------
+void moverCavalo() {
+    int movimentos = 3; // número de vezes que o cavalo se moverá
+
+    for (int i = 1; i <= movimentos; i++) {
+        for (int j = 1; j <= 2; j++) {
+            printf("Cima\n");
+
+            // Se já moveu duas vezes pra cima, sai do loop vertical
+            if (j == 2) {
+                printf("Direita\n");
+                break; // encerra o movimento vertical após completar o "L"
+            }
+
+            // Condição extra para ilustrar controle de fluxo
+            if (i == 2 && j == 1) {
+                continue; // pula para o próximo ciclo sem imprimir nada extra
+            }
+        }
+    }
+}
+
+// --------------------------------------------------------
+// Função principal
+// --------------------------------------------------------
+int main(void) {
+    int casasTorre = 3;
+    int casasBispo = 3;
+    int casasRainha = 3;
+
+    printf("===== Movimento da Torre =====\n");
+    moverTorre(casasTorre);
+
+    printf("\n===== Movimento do Bispo =====\n");
+    moverBispo(casasBispo);
+
+    printf("\n===== Movimento da Rainha =====\n");
+    moverRainha(casasRainha);
+
+    printf("\n===== Movimento do Cavalo =====\n");
+    moverCavalo();
+
+    return 0;
+}
